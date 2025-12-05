@@ -1,0 +1,12 @@
+mkdir playwright-cucumber-enterprise
+cd playwright-cucumber-enterprise
+
+npm init -y
+
+npm install --save-dev playwright @cucumber/cucumber @cucumber/pretty-formatter dotenv winston fs-extra cross-env allure-cucumberjs allure-commandline
+
+npx playwright install
+
+mkdir -p config logs reports/traces src/core src/features src/hooks src/locators src/pages src/step-definitions src/utils test-data
+md config, logs, reports\traces, src\core, src\features, src\hooks, src\locators, src\pages, src\step-definitions, src\utils, test-data
+npm install --save-dev @playwright/test

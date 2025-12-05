@@ -1,0 +1,16 @@
+{
+  "validUser": {
+    "firstName": "Elon",
+    "lastName": "Musk",
+    "zip": "90210"
+  },
+  "invalidUser": {
+    "firstName": "",
+    "lastName": "NoName",
+    "zip": "00000"
+  },
+  "creditCards": {
+    "visa": "4111111111111111",
+    "mastercard": "5555555555554444"
+  }
+}

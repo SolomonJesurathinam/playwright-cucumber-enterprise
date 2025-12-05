@@ -1,0 +1,33 @@
+{
+  "name": "playwright-cucumber-enterprise",
+  "version": "1.0.0",
+  "description": "Enterprise Grade BDD Framework with Playwright",
+  "type": "module",
+  "scripts": {
+    "clean": "node scripts/clean-results.js",
+    "report:archive": "node scripts/generate-report.js",
+    "test": "node scripts/run-test.js",
+    "test:chrome": "cross-env BROWSER=chrome node scripts/run-test.js",
+    "test:firefox": "cross-env BROWSER=firefox node scripts/run-test.js",
+    "test:webkit": "cross-env BROWSER=webkit node scripts/run-test.js"
+  },
+  "keywords": [
+    "playwright",
+    "cucumber",
+    "automation"
+  ],
+  "author": "Solomon",
+  "license": "ISC",
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.3.0",
+    "@cucumber/pretty-formatter": "^2.4.1",
+    "@playwright/test": "^1.57.0",
+    "allure-commandline": "^2.34.1",
+    "allure-cucumberjs": "^3.4.3",
+    "cross-env": "^10.1.0",
+    "dotenv": "^17.2.3",
+    "fs-extra": "^11.3.2",
+    "playwright": "^1.57.0",
+    "winston": "^3.18.3"
+  }
+}
