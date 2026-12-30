@@ -1,22 +1,30 @@
 {
   "name": "playwright-cucumber-enterprise",
-  "version": "1.0.0",
-  "description": "Enterprise Grade BDD Framework with Playwright",
+  "version": "2.0.0",
+  "description": "Enterprise-grade cross-browser BDD framework with Playwright, Cucumber.js, Allure reporting, parallel execution, and GitHub Actions summary metrics.",
   "type": "module",
   "scripts": {
     "clean": "node scripts/clean-results.js",
     "report:archive": "node scripts/generate-report.js",
+    "report:summary": "node scripts/summary-report.js",
+    "report:flaky": "node scripts/flaky-analyzer.js",
     "test": "node scripts/run-test.js",
+    "test:unit": "node --test tests/summary-report.unit.test.js",
     "test:chrome": "cross-env BROWSER=chrome node scripts/run-test.js",
     "test:firefox": "cross-env BROWSER=firefox node scripts/run-test.js",
-    "test:webkit": "cross-env BROWSER=webkit node scripts/run-test.js"
+    "test:webkit": "cross-env BROWSER=webkit node scripts/run-test.js",
+    "test:smoke": "cross-env BROWSER=chrome node scripts/run-test.js --tags @smoke",
+    "test:parallel": "cross-env BROWSER=chrome node scripts/run-test.js --parallel 2 --retry 1",
+    "test:headless": "cross-env BROWSER=chrome HEADLESS=true node scripts/run-test.js"
   },
   "keywords": [
     "playwright",
     "cucumber",
+    "bdd",
+    "allure",
     "automation"
   ],
-  "author": "Solomon",
+  "author": "Solomon J",
   "license": "ISC",
   "devDependencies": {
     "@cucumber/cucumber": "^12.3.0",

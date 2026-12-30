@@ -16,6 +16,7 @@ const testResult = spawnSync('npx', args, { stdio: 'inherit', shell: true });
 // 3. GENERATE REPORT (Always Run, even if tests failed)
 logger.info('📊 Generating Report...');
 runCommand('npm', ['run', 'report:archive']);
+runCommand('npm', ['run', 'report:summary']);
 
 // 4. FINAL DECISION
 // If tests failed, we must exit with 1 so Jenkins/GitHub knows it failed
