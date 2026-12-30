@@ -32,10 +32,11 @@ Before(async function (scenario) {
 
     logger.info(`🚀 Launching Browser: ${browserType}`);
 
+    const isHeadless = process.env.HEADLESS === 'true' || process.env.CI === 'true';
     const launchOptions = {
-        headless: false, // Set to true for CI/CD
+        headless: isHeadless,
         slowMo: 0,
-        // args: ['--start-maximized'] // Start maximized
+        args: []
     };
 
     switch (browserType) {

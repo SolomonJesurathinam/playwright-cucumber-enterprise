@@ -15,3 +15,38 @@ jobs:
           node-version: 20
       - name: Run framework utility unit tests
         run: npm run test:unit
+
+  smoke-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run live @smoke BDD browser scenario
+        env:
+          CI: 'true'
+          HEADLESS: 'true'
+          BROWSER: 'chromium'
+          BASE_URL: 'https://www.saucedemo.com'
+        run: |
+          mkdir -p reports/allure-results reports/videos
+          npx cucumber-js --tags @smoke
+      - name: Generate Run Summary & Flaky Analysis
+        if: always()
+        run: |
+          npm run report:summary
+          npm run report:flaky
+      - name: Upload BDD Smoke Reports
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bdd-smoke-reports
+          path: reports/
+          retention-days: 14
